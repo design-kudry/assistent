@@ -105,21 +105,6 @@
   display: none;
 }
 
-/* Chat list selection: neutral outline, no filled blue state. */
-.Theme_control_gpnAi .DsChatList .Checkbox {
-  --checkbox-checked-border: var(--gpn-ai-border-default);
-  --checkbox-checked-background: transparent;
-  --checkbox-checked-check: var(--gpn-ai-control-default);
-  --checkbox-checked-border-hover: var(--gpn-ai-border-default);
-  --checkbox-checked-background-hover: transparent;
-}
-.Theme_control_gpnAi .DsChatList .Checkbox-Input,
-.Theme_control_gpnAi .DsChatList .Checkbox:hover .Checkbox-Input {
-  border-color: var(--gpn-ai-border-default);
-  background-color: transparent;
-  border-radius: var(--gpn-ai-radius-4);
-}
-
 /* Tabs: existing semantic roles, matched to Figma Tabs / Tabs/Modules. */
 .Theme_control_gpnAi .Tabs .Text.ListItem.TabsTab {
   color: var(--gpn-ai-text-secondary);
@@ -233,8 +218,8 @@
   align-items: center;
   gap: var(--gpn-ai-space-8);
 }
-.Theme_control_gpnAi .DsAttachmentCard .Checkbox,
-.Theme_control_gpnAi .Checkbox.DsFileCheckbox {
+/* Checkbox: use the same compact box in file lists, chat lists and forms. */
+.Theme_control_gpnAi :is(.Checkbox, .deprecated--Checkbox) {
   --checkbox-size: 16px;
   --checkbox-checked-background: var(--gpn-ai-selection-checkbox-background);
   --checkbox-checked-background-hover: var(--gpn-ai-selection-checkbox-background);
@@ -243,28 +228,21 @@
   --checkbox-checked-check: var(--gpn-ai-text-on-accent);
   flex-shrink: 0;
 }
-.Theme_control_gpnAi .DsAttachmentCard .Checkbox-Input,
-.Theme_control_gpnAi .DsAttachmentCard .Checkbox:hover .Checkbox-Input,
-.Theme_control_gpnAi .DsFileCheckbox .Checkbox-Input,
-.Theme_control_gpnAi .DsFileCheckbox:hover .Checkbox-Input {
-  background-color: transparent;
-  border-color: var(--gpn-ai-border-default);
+.Theme_control_gpnAi :is(.Checkbox-Input, .deprecated--Checkbox-Input) {
   border-radius: 6px;
 }
-
-.Theme_control_gpnAi .DsAttachmentCard .Checkbox-Input:checked:not(:disabled),
-.Theme_control_gpnAi .DsAttachmentCard .Checkbox_intermediate:not(.Checkbox_disabled) .Checkbox-Input,
-.Theme_control_gpnAi .DsFileCheckbox .Checkbox-Input:checked:not(:disabled),
-.Theme_control_gpnAi .DsFileCheckbox.Checkbox_intermediate:not(.Checkbox_disabled) .Checkbox-Input {
-  background-color: var(--gpn-ai-selection-checkbox-background);
-  border-color: var(--gpn-ai-selection-checkbox-border);
-}
-
-/* Enabled checkbox outlines must remain visible on both theme surfaces. */
-.Theme_control_gpnAi .DsAttachmentCard .Checkbox:not(.Checkbox_intermediate) .Checkbox-Input:not(:checked):not(:disabled),
-.Theme_control_gpnAi .DsFileCheckbox:not(.Checkbox_intermediate) .Checkbox-Input:not(:checked):not(:disabled),
-.Theme_control_gpnAi .DsChatList .Checkbox-Input:not(:disabled) {
+.Theme_control_gpnAi :is(.Checkbox, .deprecated--Checkbox):not(.Checkbox_intermediate, .deprecated--Checkbox_intermediate)
+  :is(.Checkbox-Input, .deprecated--Checkbox-Input):not(:checked, :disabled) {
+  background-color: transparent;
   border-color: var(--gpn-ai-text-tertiary);
+}
+.Theme_control_gpnAi :is(.Checkbox_intermediate, .deprecated--Checkbox_intermediate)
+  :is(.Checkbox-Input, .deprecated--Checkbox-Input):not(:disabled)::before {
+  width: 10px;
+  height: 2px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
 /* SnackBar: approved filled status colors; controls stay readable in both modes. */
@@ -305,18 +283,19 @@
 }
 
 
-/* Opt-in ComboboxList: Figma 21266:140775 and 21266:140897.
-   Pass dropdownClassName="DsComboboxList" so the portal receives these rules. */
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList),
-.Theme_control_gpnAi.DsComboboxList {
+/* Native Combobox and Select popup, including its theme-bearing portal root. */
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) {
   --control-radius: var(--gpn-ai-radius-16);
   padding: var(--gpn-ai-space-8);
+  min-width: 0;
+  box-shadow: var(--gpn-ai-shadow-popover);
+  border-color: var(--gpn-ai-border-context-menu);
   background: var(--gpn-ai-background-surface);
 }
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectItem.Text_size_s {
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectItem {
   box-sizing: border-box;
   min-height: 36px;
-  padding: var(--gpn-ai-space-8);
+  padding: var(--gpn-ai-space-4) var(--gpn-ai-space-8);
   border-radius: var(--gpn-ai-radius-12);
   color: var(--gpn-ai-text-primary);
   background: transparent;
@@ -324,17 +303,17 @@
   line-height: var(--gpn-ai-body-compact-regular-line-height);
   font-weight: var(--gpn-ai-body-compact-regular-font-weight);
 }
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectItem::before {
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectItem::before {
   display: none;
 }
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectItem[aria-selected="true"]:not([aria-disabled="true"]) {
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectItem[aria-selected="true"]:not([aria-disabled="true"]) {
   color: var(--gpn-ai-action-primary-background);
 }
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectItem.ListItem_active:not([aria-disabled="true"]),
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectItem:hover:not([aria-disabled="true"]) {
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectItem.ListItem_active:not([aria-disabled="true"]),
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectItem:hover:not([aria-disabled="true"]) {
   background: var(--gpn-ai-nav-active-bg);
 }
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectItem[aria-disabled="true"] {
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectItem[aria-disabled="true"] {
   color: var(--color-control-typo-disable);
 }
 .Theme_control_gpnAi .DsComboboxList-Text {
@@ -342,6 +321,7 @@
   flex-direction: column;
   gap: var(--gpn-ai-space-4);
   min-width: 0;
+  padding-block: var(--gpn-ai-space-4);
 }
 .Theme_control_gpnAi .DsComboboxList-Description {
   color: var(--gpn-ai-text-secondary);
@@ -350,7 +330,7 @@
   font-weight: var(--gpn-ai-caption-compact-font-weight);
 }
 
-:is(.Theme_control_gpnAi .DsComboboxList, .Theme_control_gpnAi.DsComboboxList) .SelectDropdown-ScrollContainer {
+:is(.Theme_control_gpnAi:is(.SelectDropdown, .DsComboboxList), .Theme_control_gpnAi :is(.SelectDropdown, .DsComboboxList)) .SelectDropdown-ScrollContainer {
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -486,7 +466,7 @@
 }
 
 /* Native Consta Tooltip, including its theme-bearing portal root. */
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) {
   --tooltip-bg-color: var(--gpn-ai-status-neutral-background);
   --popover-arrow-bg-color: var(--tooltip-bg-color);
   --color-typo-primary: var(--gpn-ai-text-on-accent);
@@ -500,50 +480,50 @@
   font-size: 12px;
   line-height: 18px;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip).Tooltip_status_alert {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)):is(.Tooltip_status_alert, .deprecated--Tooltip_status_alert) {
   --tooltip-bg-color: var(--gpn-ai-status-error-background);
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip).Tooltip_status_success {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)):is(.Tooltip_status_success, .deprecated--Tooltip_status_success) {
   --tooltip-bg-color: var(--gpn-ai-status-success-background);
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip).Tooltip_status_warning {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)):is(.Tooltip_status_warning, .deprecated--Tooltip_status_warning) {
   --tooltip-bg-color: var(--gpn-ai-status-warning-background);
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Tooltip-Background {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) :is(.Tooltip-Background, .deprecated--Tooltip-Background) {
   border-radius: var(--gpn-ai-radius-12);
   box-shadow: var(--gpn-ai-shadow-popover);
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Tooltip-Content {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) :is(.Tooltip-Content, .deprecated--Tooltip-Content) {
   padding: var(--gpn-ai-space-8);
   color: var(--gpn-ai-text-on-accent);
   text-shadow: none;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Tooltip-Content > .Text,
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .DsTooltipBody {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) :is(.Tooltip-Content, .deprecated--Tooltip-Content) > .Text,
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) .DsTooltipBody {
   margin: 0;
   color: var(--gpn-ai-text-on-accent);
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .DsTooltipTitle {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) .DsTooltipTitle {
   margin: 0 0 var(--gpn-ai-space-4);
   color: var(--gpn-ai-text-on-accent);
   font-size: 12px;
   font-weight: 700;
   line-height: 18px;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .DsTooltipActions {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) .DsTooltipActions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gpn-ai-space-8);
   margin-top: var(--gpn-ai-space-8);
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Tooltip-Content_size_s .DsTooltipActions {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) :is(.Tooltip-Content_size_s, .deprecated--Tooltip-Content_size_s) .DsTooltipActions {
   flex-direction: column;
   align-items: center;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Button:not(:disabled) {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) .Button:not(:disabled) {
   height: 36px;
   min-height: 36px;
   padding-inline: var(--gpn-ai-space-16);
@@ -556,16 +536,49 @@
   line-height: 21px;
   filter: none;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Button:not(:disabled):hover {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) .Button:not(:disabled):hover {
   background: var(--gpn-ai-snackbar-action-background);
   color: var(--gpn-ai-text-on-accent);
   filter: none;
 }
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Button:focus-visible {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) .Button:focus-visible {
   outline: 2px solid var(--gpn-ai-text-on-accent);
   outline-offset: 2px;
 }
 
-:is(.Theme_control_gpnAi.Tooltip, .Theme_control_gpnAi .Tooltip) .Tooltip-Content_size_s {
+:is(.Theme_control_gpnAi:is(.Tooltip, .deprecated--Tooltip), .Theme_control_gpnAi :is(.Tooltip, .deprecated--Tooltip)) :is(.Tooltip-Content_size_s, .deprecated--Tooltip-Content_size_s) {
   text-align: center;
+}
+
+/* Modal surfaces: Figma Add documents, in Light and Dark. */
+:is(.Theme_control_gpnAi:is(.Modal, .deprecated--Modal), .Theme_control_gpnAi :is(.Modal, .deprecated--Modal))
+  :is(.Modal-Window, .deprecated--Modal-Window) {
+  background-color: var(--gpn-ai-background-surface);
+  box-shadow: var(--gpn-ai-shadow-popover);
+}
+:is(.Theme_control_gpnAi:is(.Modal, .deprecated--Modal), .Theme_control_gpnAi :is(.Modal, .deprecated--Modal))
+  :is(.Modal-Window_form_default, .deprecated--Modal-Window) {
+  border-radius: var(--gpn-ai-radius-20);
+}
+:is(.Theme_control_gpnAi:is(.Modal, .deprecated--Modal), .Theme_control_gpnAi :is(.Modal, .deprecated--Modal))
+  :is(.Modal-Overlay, .deprecated--Modal-Overlay) {
+  background: var(--gpn-ai-background-overlay);
+}
+
+/* Desktop action menu uses the compact list surface and row hover. */
+:is(.Theme_control_gpnAi.ContextMenuLevel-Desktop, .Theme_control_gpnAi .ContextMenuLevel-Desktop) {
+  --control-radius: var(--gpn-ai-radius-16);
+  padding: var(--gpn-ai-space-8);
+  background: var(--gpn-ai-background-surface);
+  border-color: var(--gpn-ai-border-context-menu);
+  box-shadow: var(--gpn-ai-shadow-popover);
+}
+:is(.Theme_control_gpnAi.ContextMenuLevel-Desktop, .Theme_control_gpnAi .ContextMenuLevel-Desktop) .ContextMenuLevel-Item {
+  min-height: 36px;
+  padding: var(--gpn-ai-space-4) var(--gpn-ai-space-8);
+  border-radius: var(--gpn-ai-radius-12);
+}
+:is(.Theme_control_gpnAi.ContextMenuLevel-Desktop, .Theme_control_gpnAi .ContextMenuLevel-Desktop)
+  .ContextMenuLevel-Item.ListItem_interactive:not(.ListItem_disabled):is(:hover, :focus-visible, .ListItem_active, .ContextMenuLevel-Item_active) {
+  background: var(--gpn-ai-nav-active-bg);
 }

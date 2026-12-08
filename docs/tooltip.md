@@ -2,7 +2,7 @@
 
 Source: [Tooltip in Figma](https://www.figma.com/design/686IP0J8jTGiix3IXVcA45?node-id=22791-254720). Reviewed 2026-11-03.
 
-Use the native `@consta/uikit/Tooltip`. Both AI presets load these styles automatically, including tooltips rendered through Consta's theme portal. No replacement React component is needed.
+Use the native `@consta/uikit/Tooltip`. Both AI presets load these styles automatically, including tooltips rendered through Consta's theme portal and existing usages of `TooltipDeprecated`. No replacement React component is needed.
 
 | Figma status | Native status prop | Background in Light and Dark |
 | --- | --- | --- |

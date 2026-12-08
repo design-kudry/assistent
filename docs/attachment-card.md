@@ -26,7 +26,7 @@ The inner pictogram uses `color/file/icon/foreground` (white at 70%), and the ex
 
 ## Checkbox colors
 
-Empty uses the softer existing `color/text/tertiary` neutral outline with no fill. The empty checkbox outline remains tertiary (40% in Light, 45% in Dark), stronger than the global default border (16% in both themes) and softer than the full-opacity control color. The global border update does not change this checkbox-specific override. Disabled styles retain their existing subdued appearance. Check and Inter... use the existing blue `color/selection/checkbox/background` fill and `color/selection/checkbox/border`; the check/dash is white `color/text/on-accent`. This applies to the file Checkbox; the separately scoped chat-list checkbox is unchanged. The original variant names and IDs remain; no instances were detached.
+Empty uses the softer existing `color/text/tertiary` neutral outline with no fill. The empty checkbox outline remains tertiary (40% in Light, 45% in Dark), stronger than the global default border (16% in both themes) and softer than the full-opacity control color. The global border update does not change this checkbox-specific override. Disabled styles retain their existing subdued appearance. Check and Inter... use the existing blue `color/selection/checkbox/background` fill and `color/selection/checkbox/border`; the check/dash is white `color/text/on-accent`. The AI theme applies these styles to native checkboxes in chat lists, knowledge lists and forms. The original variant names and IDs remain; no instances were detached.
 
 ## Application integration
 
@@ -41,7 +41,7 @@ AttachmentCard is an application composition; the theme supplies CSS recipes, no
 | `DsAttachmentCard-Name` | Name with accessible full text/tooltip |
 | `DsAttachmentCard-Metadata` | File size or other metadata |
 | `DsAttachmentCard-Actions` | XS Button controls |
-| `DsFileCheckbox` | Standalone Consta Checkbox using these styles |
+| `DsFileCheckbox` | Legacy optional class; native Checkbox is styled automatically |
 
 Border, checkbox and actions are independent options. Omit the checkbox or actions element when hidden; do not leave empty wrappers. Use `className="DsAttachmentCard DsAttachmentCard_borderless"` for the unbordered version. Render the shared actions group with `DsAttachmentCard-Actions`, either inside the card or as a separate application toolbar. Use `view="clear"` for its buttons.
 

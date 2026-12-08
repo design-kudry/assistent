@@ -8,6 +8,9 @@ import { ListItem } from '@consta/uikit/ListCanary';
 import { Select } from '@consta/uikit/Select';
 import { Combobox } from '@consta/uikit/Combobox';
 import { ChoiceGroup } from '@consta/uikit/ChoiceGroup';
+import { Modal } from '@consta/uikit/Modal';
+import { Tooltip } from '@consta/uikit/Tooltip';
+import { Tooltip as LegacyTooltip } from '@consta/uikit/TooltipDeprecated';
 import { Checkbox } from '@consta/uikit/Checkbox';
 import { SnackBar } from '@consta/uikit/SnackBar';
 import { Badge } from '@consta/uikit/Badge';
@@ -17,6 +20,8 @@ const sortOptions = [{ id: 'recent', label: 'Last activity ↓' }, { id: 'oldest
 const models = [{ id: 'ruadapt', label: 'Ruadapt14B', description: 'For everyday questions' }, { id: 'research', label: 'Research', description: 'For detailed analysis' }];
 const items = [{ id: 1, label: 'Assistants' }, { id: 2, label: 'Prompts' }];
 export function ThemePreview() {
+  const [modal, setModal] = useState(false);
+  const [tip, setTip] = useState(false);
   const [sort, setSort] = useState<(typeof sortOptions)[number] | null>(sortOptions[0]);
   const [optionalSort, setOptionalSort] = useState<(typeof sortOptions)[number] | null>(null);
   const [model, setModel] = useState<(typeof models)[number] | null>(models[0]);
@@ -77,6 +82,16 @@ export function ThemePreview() {
           }))} />
           <output data-testid="snack-action">{snackAction}</output>
         </section>
+        <div>
+          <Checkbox checked={false} intermediate size="s" label="Some files selected" />
+          <Button size="s" label="Open modal" onClick={() => setModal(true)} />
+          <Button size="s" label="Show tooltips" onClick={() => setTip(!tip)} />
+          <Modal isOpen={modal} hasOverlay onEsc={() => setModal(false)}>
+            <Button size="s" label="Close modal" onClick={() => setModal(false)} />
+          </Modal>
+          <Tooltip isOpen={tip} position={{ x: 300, y: 120 }} status="success">Current tooltip</Tooltip>
+          {tip && <LegacyTooltip position={{ x: 500, y: 120 }}>Legacy tooltip</LegacyTooltip>}
+        </div>
         <div><Badge className="DsPromptBadge" label="Education" status="system" form="round" /></div>
       </main>
     </Theme>

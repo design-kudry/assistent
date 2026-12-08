@@ -9,13 +9,40 @@ try {
  await page.getByRole('button', {name:'Switch theme'}).waitFor();
  const css = (selector, prop) => page.locator(selector).first().evaluate((el,p)=>getComputedStyle(el)[p],prop);
  for (const dark of [false,true]) {
+  const root = page.locator('#root > .Theme');
+  if (dark) {
+    await page.reload();
+    await page.getByRole('button',{name:'Switch theme'}).click();
+  }
+  await expect(root).toHaveClass(dark ? /Theme_color_gpnAiDark/ : /Theme_color_gpnAiLight/);
   assert.equal(await css('.Select_type_combobox .Select-Delimiter','display'),'none');
   await expect(page.locator('.Button_size_s .icons--Icon-Svg').first()).toBeVisible();
   assert.equal(await css('.Button_size_s .icons--Icon','width'),'16px');
   assert.equal(await css('.Button_size_xs .icons--Icon','width'),'12px');
-  await expect(page.locator('.DsChatList .Checkbox-Input')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
-  await expect(page.locator('.DsChatList .Checkbox-Input')).toHaveCSS('border-radius','4px');
-  await expect(page.locator('.DsChatList .Checkbox-Input')).toHaveCSS('border-color',dark?'rgba(229, 237, 245, 0.45)':'rgba(16, 42, 58, 0.4)');
+  const partial = page.getByRole('checkbox', {name:'Some files selected'});
+  await expect(partial).toHaveCSS('background-color','rgb(0, 142, 250)');
+  assert.equal(await partial.evaluate(el=>getComputedStyle(el,'::before').width),'10px');
+  await page.getByRole('button',{name:'Open modal'}).click();
+  await expect(page.locator('.Modal-Window')).toHaveCSS('border-radius','20px');
+  await expect(page.locator('.Modal-Window')).toHaveCSS('background-color',dark?'rgb(25, 35, 46)':'rgb(255, 255, 255)');
+  await expect(page.locator('.Modal-Window')).toHaveCSS('box-shadow',dark?'rgba(0, 0, 0, 0.25) 0px 8px 28px 0px':'rgba(16, 42, 58, 0.1) 0px 8px 28px 0px');
+  await page.getByRole('button',{name:'Close modal'}).click();
+  await expect(page.locator('.Modal-Window')).toHaveCount(0);
+  await page.getByRole('button',{name:'Show tooltips'}).click();
+  for (const prefix of ['Tooltip','deprecated--Tooltip']) {
+    await expect(page.locator('.'+prefix+'-Content')).toHaveCSS('padding','8px');
+    await expect(page.locator('.'+prefix+'-Background')).toHaveCSS('background-color',prefix==='Tooltip'?'rgb(36, 195, 142)':'rgb(66, 106, 128)');
+  }
+  await page.getByRole('button',{name:'Show tooltips'}).click();
+  const checkbox = page.locator('.DsChatList .Checkbox-Input');
+  await expect(checkbox).toHaveCSS('background-color','rgb(0, 142, 250)');
+  await expect(checkbox).toHaveCSS('width','16px');
+  await expect(checkbox).toHaveCSS('height','16px');
+  await expect(checkbox).toHaveCSS('border-radius','6px');
+  await checkbox.uncheck();
+  await expect(checkbox).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await expect(checkbox).toHaveCSS('border-color',dark?'rgba(229, 237, 245, 0.45)':'rgba(16, 42, 58, 0.4)');
+  await checkbox.check();
   assert.equal(await css('.Button_size_s','height'),'36px');
   assert.equal(await css('.Button_size_s','borderRadius'),'999px');
   assert.equal(await css('.Button_form_brick','borderRadius'),'0px');
@@ -76,9 +103,11 @@ try {
   await page.locator('.Select-Control').first().click();
   await page.getByRole('listbox').waitFor();
   await expect(page.getByRole('listbox')).toHaveCSS('opacity','1');
-  assert.equal(await css('.SelectDropdown','borderRadius'),'20px');
-  assert.equal(await css('.SelectDropdown','backgroundColor'),dark?'rgb(32, 45, 59)':'rgb(255, 255, 255)');
-  assert.match(await css('.SelectDropdown','boxShadow'),dark?/12px 32px/:/8px 28px/);
+  const compactList = page.locator('.SelectDropdown');
+  await expect(compactList).toHaveCSS('padding','8px');
+  await expect(compactList).toHaveCSS('border-radius','16px');
+  await expect(compactList.getByRole('option').first()).toHaveCSS('height','36px');
+  await expect(compactList.getByRole('option').first()).toHaveCSS('padding','4px 8px');
   const checked = page.locator('.SelectDropdown .ListItem_checked').first();
   assert.equal(await checked.evaluate(el=>getComputedStyle(el,'::before').content),'none');
   const plain = page.locator('.SelectDropdown .ListItem:not(.ListItem_checked)').first();
@@ -95,6 +124,7 @@ try {
   const models = modelList.getByRole('option');
   await expect(models.first()).toHaveCSS('color','rgb(0, 142, 250)');
   await expect(models.first()).toHaveCSS('line-height','16.8px');
+  assert.ok(Math.abs((await models.first().boundingBox()).height - 51.2) < 1);
   await expect(models.first().locator('.DsComboboxList-Description')).toHaveCSS('color',dark?'rgb(155, 175, 191)':'rgba(16, 42, 58, 0.7)');
   await expect(models.first().locator('.DsComboboxList-Description')).toHaveCSS('line-height','14.4px');
   await models.last().hover();
@@ -108,7 +138,6 @@ try {
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('Enter');
   await expect(page.locator('.Select-Control').nth(1)).toContainText('Ruadapt14B');
-  await page.getByRole('button',{name:'Switch theme'}).click();
  }
  assert.deepEqual(errors,[]);
  console.log('PASS: real Consta components, both themes, portaled dropdown, explicit forms, typography, badge and selection.');
